@@ -2,32 +2,38 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Living as an Orthodox Christian</title>
-<meta name="claude:search" content="A flip-page teacher's book of 35 Sunday lessons for children and youth after Kidase, in English with Amharic. Turn pages by swiping, clicking the page corners, the arrow buttons or the keyboard, and jump to any week from the contents. Looks like a printed book with a cover, unit dividers and one lesson per page. Also called a flipbook, page-turn book or digital lesson book.">
+<meta name="claude:search" content="A flip-page teacher's book of 35 Sunday lessons for children and youth after Kidase, in English with Amharic. Turn pages with the arrow buttons, a swipe or the keyboard, and jump to any week from the menu or the contents page. Looks like a printed book with a cover, unit dividers and one lesson per page. Also called a flipbook, page-turn book or digital lesson book.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Noto+Serif+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#3a2a22,#1a1210);--bar:light-dark(#f6efe2,#2a1f1a);--barink:light-dark(#2a2420,#f1e7d6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#2e211b;--bar:#f6efe2;--barink:#2a2420;--pw:400px;--ph:518px;--s:.49}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:radial-gradient(ellipse at 50% 30%,#5a3d2e 0%,var(--bg) 70%);font:16px/1.5 'Crimson Pro',serif;display:flex;flex-direction:column;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 30%,#5a3d2e 0%,var(--bg) 72%);font:16px/1.5 'Crimson Pro',serif;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 10px 6px;min-height:0}
-#book{margin:0 auto}
-.leaf{background:#fffdf8;overflow:hidden}
-.pi{width:816px;height:1056px;padding:0.72in 0.85in 0.6in;transform-origin:0 0;font-size:13pt;line-height:1.33;color:#2a2420;background:#fffdf8}
-.pi section{height:100%}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 8px 4px;min-height:0;touch-action:pan-y}
+#book{position:relative;display:flex;perspective:2600px;height:var(--ph)}
+.slot{position:relative;width:var(--pw);height:var(--ph);overflow:hidden;background:#fffdf8;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.slot.empty{background:transparent;box-shadow:none}
+.two .slot.L{box-shadow:-6px 10px 30px rgba(0,0,0,.45),inset -18px 0 24px -18px rgba(0,0,0,.25)}
+.two .slot.R{box-shadow:6px 10px 30px rgba(0,0,0,.45),inset 18px 0 24px -18px rgba(0,0,0,.25)}
+.leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-style:preserve-3d;z-index:5}
+.face{position:absolute;inset:0;overflow:hidden;background:#fffdf8;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.12),transparent 30%);pointer-events:none}
+.pi{width:816px;height:1056px;padding:0.72in 0.85in 0.6in;transform:scale(var(--s));transform-origin:0 0;font-size:13pt;line-height:1.33;color:#2a2420;background:#fffdf8;-webkit-user-select:text;user-select:text}
 .pi .cover,.pi .divider{height:9.5in}
-.toc .w{cursor:pointer;text-decoration:underline;text-decoration-color:#d8c8a8}
-.toc .w+div{cursor:pointer}
+.toc .w,.toc .w+div{cursor:pointer}
+.toc .w{text-decoration:underline;text-decoration-color:#d8c8a8}
+#src{display:none}
 #bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));color:#f1e7d6;flex-wrap:wrap}
-#bar button,#bar select{font:600 16px 'Crimson Pro',serif;min-height:44px;border-radius:22px;border:1px solid #b08a3e;background:var(--bar);color:var(--barink);padding:0 16px;cursor:pointer}
+#bar button,#bar select{font:600 16px 'Crimson Pro',serif;min-height:44px;border-radius:22px;border:1px solid #b08a3e;background:var(--bar);color:var(--barink);padding:0 18px;cursor:pointer}
+#bar button:disabled{opacity:.45;cursor:default}
 #bar button:focus-visible,#bar select:focus-visible{outline:3px solid #e0b860;outline-offset:2px}
-#bar select{max-width:230px}
-#count{min-width:80px;text-align:center;font-size:15px}
-#hint{color:#d9c7a8;font-size:13px;text-align:center;padding:0 12px}
+#bar select{max-width:240px}
+#count{min-width:96px;text-align:center;font-size:15px}
 
 
 *{box-sizing:border-box}
@@ -79,14 +85,21 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 .prayer{text-align:center;font-size:15pt;line-height:1.6;margin-top:10pt}
 
 </style>
-<div id="stage"><div id="book"><div class='leaf'><div class='pi'><section class='pg cover'><div class='cross'>☩</div>
+<div id="stage"><div id="book"></div></div>
+<div id="bar">
+<button id="prev" aria-label="Previous page">‹ Back</button>
+<span id="count"></span>
+<button id="next" aria-label="Next page">Next ›</button>
+<select id="jump" aria-label="Go to a page"></select>
+</div>
+<div id="src"><div class='pi'><section class='pg cover'><div class='cross'>☩</div>
 <h1>Living as an<br>Orthodox Christian</h1>
 <div class='am'>እንደ ኦርቶዶክስ ክርስቲያን መኖር</div>
 <div class='sub'>A Year of Sunday Lessons for Children and Youth after Kidase</div>
 <div class='rule'></div>
 <div class='by'>Teacher's Book</div>
 <div style='margin-top:8pt;font-size:13pt'>St. Gabriel Ethiopian Orthodox Tewahedo Church</div>
-<div style='margin-top:4pt;font-size:13pt'>Prepared by MHK Fikreyesus G. Desta</div></section></div></div><div class='leaf'><div class='pi'><section class='pg'><h2 class='sec'>How to Use This Book</h2>
+<div style='margin-top:4pt;font-size:13pt'>Prepared by MHK Fikreyesus G. Desta</div></section></div><div class='pi'><section class='pg'><h2 class='sec'>How to Use This Book</h2>
 <p>This book holds 35 Sunday lessons in four units that follow the church year, for a mixed group aged 7 to 23. Each lesson has a part for everyone and a <b>Going Deeper</b> section for teens and young adults. Plan about 40 minutes after Kidase.</p>
 <h3>Each Sunday</h3>
 <p><b>All together (20 min)</b></p>
@@ -106,9 +119,9 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <h3>Materials</h3>
 <ul><li>English (Orthodox Study Bible) and Amharic Bibles; <i>Walking with the Saints</i></li>
 <li>A challenge chart, stickers for the younger ones and a notebook for each person</li>
-<li>Two adult teachers every Sunday; parents sign younger children in and out</li></ul></section></div></div><div class='leaf'><div class='pi'><section class='pg'><h2 class='sec'>Contents</h2><div class='toc-unit'>Unit 1 · Loving God: The Ten Commandments</div><div class='toc'><div class='w'>Week 1</div><div>Why God Gave Us Commandments</div><div class='w'>Week 2</div><div>One God, No Idols</div><div class='w'>Week 3</div><div>Honoring God&#x27;s Name</div><div class='w'>Week 4</div><div>Keeping the Lord&#x27;s Day</div><div class='w'>Week 5</div><div>Honor Your Father and Mother</div><div class='w'>Week 6</div><div>Do Not Kill: Overcoming Anger</div><div class='w'>Week 7</div><div>Pure in Heart and Body</div><div class='w'>Week 8</div><div>Do Not Steal</div><div class='w'>Week 9</div><div>Do Not Lie</div><div class='w'>Week 10</div><div>Do Not Covet: Being Thankful</div></div><div class='toc-unit'>Unit 2 · Lent: Our Heart Before God</div><div class='toc'><div class='w'>Week 11</div><div>Why We Fast</div><div class='w'>Week 12</div><div>Prayer</div><div class='w'>Week 13</div><div>Giving to the Poor</div><div class='w'>Week 14</div><div>Confession</div><div class='w'>Week 15</div><div>Forgiveness</div><div class='w'>Week 16</div><div>Humility</div><div class='w'>Week 17</div><div>Preparing for Holy Communion</div><div class='w'>Week 18</div><div>Holy Week and Fasika</div></div><div class='toc-unit'>Unit 3 · The Beatitudes: Christ&#x27;s Way to Happiness</div><div class='toc'><div class='w'>Week 19</div><div>Poor in Spirit</div><div class='w'>Week 20</div><div>Those Who Mourn</div><div class='w'>Week 21</div><div>The Meek</div><div class='w'>Week 22</div><div>Hunger and Thirst for Righteousness</div><div class='w'>Week 23</div><div>The Merciful</div><div class='w'>Week 24</div><div>The Pure in Heart</div><div class='w'>Week 25</div><div>The Peacemakers</div><div class='w'>Week 26</div><div>Persecuted for Righteousness</div><div class='w'>Week 27</div><div>Beatitudes Review</div></div><div class='toc-unit'>Unit 4 · Faith in Daily Life: Living It Out</div><div class='toc'><div class='w'>Week 28</div><div>Kindness at School</div><div class='w'>Week 29</div><div>Choosing Good Friends</div><div class='w'>Week 30</div><div>Phones, Games and What We Watch</div><div class='w'>Week 31</div><div>Serving at Home</div><div class='w'>Week 32</div><div>Respecting Priests and Elders</div><div class='w'>Week 33</div><div>Being a Light Among Others</div><div class='w'>Week 34</div><div>Using Our Talents for God</div><div class='w'>Week 35</div><div>Gratitude and Year-End Celebration</div></div><div class='toc-unit'>Teacher Tips · Letter to Parents · Closing Prayer</div></section></div></div><div class='leaf'><div class='pi'><section class='pg divider'><div class='k'>Unit 1</div><h2>Loving God</h2>
+<li>Two adult teachers every Sunday; parents sign younger children in and out</li></ul></section></div><div class='pi'><section class='pg'><h2 class='sec'>Contents</h2><div class='toc-unit'>Unit 1 · Loving God: The Ten Commandments</div><div class='toc'><div class='w'>Week 1</div><div>Why God Gave Us Commandments</div><div class='w'>Week 2</div><div>One God, No Idols</div><div class='w'>Week 3</div><div>Honoring God&#x27;s Name</div><div class='w'>Week 4</div><div>Keeping the Lord&#x27;s Day</div><div class='w'>Week 5</div><div>Honor Your Father and Mother</div><div class='w'>Week 6</div><div>Do Not Kill: Overcoming Anger</div><div class='w'>Week 7</div><div>Pure in Heart and Body</div><div class='w'>Week 8</div><div>Do Not Steal</div><div class='w'>Week 9</div><div>Do Not Lie</div><div class='w'>Week 10</div><div>Do Not Covet: Being Thankful</div></div><div class='toc-unit'>Unit 2 · Lent: Our Heart Before God</div><div class='toc'><div class='w'>Week 11</div><div>Why We Fast</div><div class='w'>Week 12</div><div>Prayer</div><div class='w'>Week 13</div><div>Giving to the Poor</div><div class='w'>Week 14</div><div>Confession</div><div class='w'>Week 15</div><div>Forgiveness</div><div class='w'>Week 16</div><div>Humility</div><div class='w'>Week 17</div><div>Preparing for Holy Communion</div><div class='w'>Week 18</div><div>Holy Week and Fasika</div></div><div class='toc-unit'>Unit 3 · The Beatitudes: Christ&#x27;s Way to Happiness</div><div class='toc'><div class='w'>Week 19</div><div>Poor in Spirit</div><div class='w'>Week 20</div><div>Those Who Mourn</div><div class='w'>Week 21</div><div>The Meek</div><div class='w'>Week 22</div><div>Hunger and Thirst for Righteousness</div><div class='w'>Week 23</div><div>The Merciful</div><div class='w'>Week 24</div><div>The Pure in Heart</div><div class='w'>Week 25</div><div>The Peacemakers</div><div class='w'>Week 26</div><div>Persecuted for Righteousness</div><div class='w'>Week 27</div><div>Beatitudes Review</div></div><div class='toc-unit'>Unit 4 · Faith in Daily Life: Living It Out</div><div class='toc'><div class='w'>Week 28</div><div>Kindness at School</div><div class='w'>Week 29</div><div>Choosing Good Friends</div><div class='w'>Week 30</div><div>Phones, Games and What We Watch</div><div class='w'>Week 31</div><div>Serving at Home</div><div class='w'>Week 32</div><div>Respecting Priests and Elders</div><div class='w'>Week 33</div><div>Being a Light Among Others</div><div class='w'>Week 34</div><div>Using Our Talents for God</div><div class='w'>Week 35</div><div>Gratitude and Year-End Celebration</div></div><div class='toc-unit'>Teacher Tips · Letter to Parents · Closing Prayer</div></section></div><div class='pi'><section class='pg divider'><div class='k'>Unit 1</div><h2>Loving God</h2>
 <div class='s'>The Ten Commandments</div><div class='am'>እግዚአብሔርን ማፍቀር – አሥሩ ትእዛዛት</div>
-<div class='season'>10 Sundays · January to the start of Lent</div><div class='intro'>The commandments are God&#x27;s loving guide, not a list of punishments. The first four teach us how to love God. The last six teach us how to love our neighbor.</div></section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+<div class='season'>10 Sundays · January to the start of Lent</div><div class='intro'>The commandments are God&#x27;s loving guide, not a list of punishments. The first four teach us how to love God. The last six teach us how to love our neighbor.</div></section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 1</span></div>
 <h2>Why God Gave Us Commandments</h2><div class='ltitle-am am'>እግዚአብሔር ለምን ትእዛዛትን ሰጠን?</div>
 <div class='verse'>“I am the Lord your God, who brought you out of the land of Egypt, out of the house of bondage.”<span class='ref'>Exodus 20:1–2</span></div>
@@ -119,7 +132,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Christ did not abolish the law but fulfilled it (Matthew 5:17), and He summed it up in two commandments: love God with all your heart, and love your neighbor as yourself (Matthew 22:37–40). The commandments are not a checklist for earning heaven. They describe what a heart that loves God looks like.</p><ul><li>Is following rules the same as loving God? What is the difference?</li><li>Where do you obey on the outside but not from the heart?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Pray the Our Father every morning.</div><div class='am'>በየቀኑ ጠዋት አባታችን ሆይን ጸልይ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 2</span></div>
 <h2>One God, No Idols</h2><div class='ltitle-am am'>ከእኔ በቀር ሌሎች አማልክት አይሁኑልህ</div>
 <div class='verse'>“You shall have no other gods before Me.”<span class='ref'>Exodus 20:3</span></div>
@@ -130,7 +143,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Idols today rarely look like statues. Saint Paul calls greed idolatry (Colossians 3:5): career, approval or our online image can take God&#x27;s place. Icons are different. Because the invisible God became visible in Christ (Colossians 1:15), He can be depicted, and the honor we give an icon passes to the person shown.</p><ul><li>What do you spend most of your time, money and thoughts on?</li><li>How would you explain icons to a friend from another church?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Say a short prayer before the icon at home each day.</div><div class='am'>በየቀኑ በቤትህ ባለው ሥዕለ አድኅኖ ፊት አጭር ጸሎት አድርስ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 3</span></div>
 <h2>Honoring God&#x27;s Name</h2><div class='ltitle-am am'>የእግዚአብሔርን ስም በከንቱ አትጥራ</div>
 <div class='verse'>“You shall not take the name of the Lord your God in vain.”<span class='ref'>Exodus 20:7</span></div>
@@ -141,7 +154,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>This commandment also covers promises made in God&#x27;s name. Jesus says, &quot;Let your &#x27;Yes&#x27; be &#x27;Yes,&#x27; and your &#x27;No,&#x27; &#x27;No&#x27;&quot; (Matthew 5:37). We also carry Christ&#x27;s name as Christians, so our behavior can bring honor or shame to it (Romans 2:24).</p><ul><li>How can a Christian&#x27;s actions make people think badly of Christ?</li><li>Do people trust your word? Why or why not?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Use God&#x27;s name only in prayer and praise.</div><div class='am'>የእግዚአብሔርን ስም በጸሎትና በምስጋና ብቻ ጥራ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 4</span></div>
 <h2>Keeping the Lord&#x27;s Day</h2><div class='ltitle-am am'>የሰንበትን ቀን አክብር</div>
 <div class='verse'>“Remember the Sabbath day, to keep it holy.”<span class='ref'>Exodus 20:8</span></div>
@@ -152,7 +165,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>The first Christians gathered on the first day of the week to break bread (Acts 20:7). The Lord&#x27;s Day is a foretaste of the Kingdom, not one more appointment. As school, sports and jobs grow, protecting Sunday becomes a real choice that shapes the rest of the week.</p><ul><li>What pulls you away from Kidase?</li><li>How can you protect Sunday when work or school pressure is high?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Come to Kidase on time next Sunday.</div><div class='am'>በሚቀጥለው እሁድ ለቅዳሴ በሰዓቱ ና።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 5</span></div>
 <h2>Honor Your Father and Mother</h2><div class='ltitle-am am'>አባትህንና እናትህን አክብር</div>
 <div class='verse'>“Honor your father and your mother, that your days may be long upon the land which the Lord your God is giving you.”<span class='ref'>Exodus 20:12</span></div>
@@ -163,7 +176,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Honoring parents does not end at 18. Even on the Cross, Christ made sure His mother was cared for (John 19:26–27). Scripture also tells parents not to provoke their children (Ephesians 6:4): honor is owed even when parents are imperfect, and it can include respectful disagreement.</p><ul><li>How can you disagree with your parents and still honor them?</li><li>How does honoring parents change as you become an adult?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Obey the first time, and say &quot;thank you&quot; to your parents every day.</div><div class='am'>ወላጆችህ ሲጠሩህ ወዲያውኑ ታዘዝ፤ በየቀኑ &quot;አመሰግናለሁ&quot; በላቸው።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 6</span></div>
 <h2>Do Not Kill: Overcoming Anger</h2><div class='ltitle-am am'>አትግደል – ቁጣን ማሸነፍ</div>
 <div class='verse'>“You shall not murder.”<span class='ref'>Exodus 20:13</span></div>
@@ -174,7 +187,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Saint John writes, &quot;Whoever hates his brother is a murderer&quot; (1 John 3:15). Words can wound and destroy reputations, especially online. Every human life, from the womb to old age, carries the image of God (Genesis 1:27).</p><ul><li>How can gossip or posts online &quot;kill&quot; someone&#x27;s name?</li><li>How do you handle anger without either exploding or bottling it up?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>When angry, stop, make the sign of the cross and say &quot;Lord, have mercy.&quot;</div><div class='am'>ስትቆጣ ቆም በል፤ አማትብ፤ &quot;እግዚኦ መሐረነ&quot; በል።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 7</span></div>
 <h2>Pure in Heart and Body</h2><div class='ltitle-am am'>ንጹሕ ልብና ንጹሕ ሰውነት</div>
 <div class='verse'>“You shall not commit adultery.”<span class='ref'>Exodus 20:14</span></div>
@@ -185,7 +198,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;This is the will of God, your sanctification&quot; (1 Thessalonians 4:3). For teens and young adults, purity includes what we view online, how we date and how we treat others&#x27; bodies. Purity is not about shame; it is freedom. When we fall, confession restores us, and our Father of Confession is there to help, not to condemn.</p><ul><li>What helps you guard your eyes and mind?</li><li>Who can you talk to honestly when you struggle?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Don&#x27;t watch anything you wouldn&#x27;t watch with your priest in the room.</div><div class='am'>ከካህንህ ጋር የማታየውን ነገር አትመልከት።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 8</span></div>
 <h2>Do Not Steal</h2><div class='ltitle-am am'>አትስረቅ</div>
 <div class='verse'>“You shall not steal.”<span class='ref'>Exodus 20:15</span></div>
@@ -196,7 +209,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;He who is faithful in what is least is faithful also in much&quot; (Luke 16:10). Older youth face quieter forms of stealing: cheating on exams, plagiarism, pirated content, wasting an employer&#x27;s time or not paying back a loan.</p><ul><li>Is submitting work you didn&#x27;t write, from a friend or an AI tool, a kind of stealing?</li><li>What does honesty look like at a job?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Ask before using anything that isn&#x27;t yours, and return what you borrowed.</div><div class='am'>የሌላውን ነገር ከመጠቀምህ በፊት ፈቃድ ጠይቅ፤ የተዋስከውንም መልስ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 9</span></div>
 <h2>Do Not Lie</h2><div class='ltitle-am am'>በሐሰት አትመስክር – እውነትን መናገር</div>
 <div class='verse'>“You shall not bear false witness against your neighbor.”<span class='ref'>Exodus 20:16</span></div>
@@ -207,7 +220,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Jesus calls the devil &quot;a liar and the father of it&quot; (John 8:44). Lies today also come as half-truths, exaggeration and carefully edited online images that hide who we really are.</p><ul><li>Is showing only a &quot;perfect&quot; version of your life online a kind of lie?</li><li>When are you most tempted to lie to fit in?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Tell the truth all week, even when it&#x27;s hard.</div><div class='am'>ከባድ ቢሆንም ሳምንቱን በሙሉ እውነትን ተናገር።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 1 · Loving God</span><span>Week 10</span></div>
 <h2>Do Not Covet: Being Thankful</h2><div class='ltitle-am am'>አትመኝ – በተሰጠን ማመስገን</div>
 <div class='verse'>“You shall not covet your neighbor&#x27;s house… nor anything that is your neighbor&#x27;s.”<span class='ref'>Exodus 20:17</span></div>
@@ -218,9 +231,9 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Saint Paul wrote from prison, &quot;I have learned in whatever state I am, to be content&quot; (Philippians 4:11). Social media puts other people&#x27;s best moments in front of us all day, which feeds comparison and envy.</p><ul><li>How does scrolling affect how you feel about your own life?</li><li>What would contentment look like for you right now?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Each night, thank God for three things you already have.</div><div class='am'>በየምሽቱ ስላሉህ ሦስት ነገሮች እግዚአብሔርን አመስግን።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg divider'><div class='k'>Unit 2</div><h2>Lent</h2>
+</section></div><div class='pi'><section class='pg divider'><div class='k'>Unit 2</div><h2>Lent</h2>
 <div class='s'>Our Heart Before God</div><div class='am'>ዐቢይ ጾም – ልባችንን ለእግዚአብሔር ማዘጋጀት</div>
-<div class='season'>8 Sundays · during Hudade (Great Lent)</div><div class='intro'>Lent is the Church&#x27;s season of preparation for Fasika. Each lesson teaches one practice the children can live during the fast.</div></section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+<div class='season'>8 Sundays · during Hudade (Great Lent)</div><div class='intro'>Lent is the Church&#x27;s season of preparation for Fasika. Each lesson teaches one practice the children can live during the fast.</div></section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 11</span></div>
 <h2>Why We Fast</h2><div class='ltitle-am am'>ለምን እንጾማለን?</div>
 <div class='verse'>“When you fast, do not be like the hypocrites, with a sad countenance.”<span class='ref'>Matthew 6:16–18</span></div>
@@ -231,7 +244,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Through Isaiah, God describes the true fast: loosing the bonds of wickedness, sharing bread with the hungry and covering the naked (Isaiah 58:6–7). The Church teaches that we fast with the eyes, the tongue and the hands as well as the stomach.</p><ul><li>How can you fast from sin, not only from food?</li><li>What would a fast from your phone look like this Lent?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Give up one treat you love for God during the fast.</div><div class='am'>በጾሙ ወቅት የምትወደውን አንድ ነገር ለእግዚአብሔር ብለህ ተው።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 12</span></div>
 <h2>Prayer</h2><div class='ltitle-am am'>ጸሎት</div>
 <div class='verse'>“Seven times a day I praise You.”<span class='ref'>Psalm 119:164</span></div>
@@ -242,7 +255,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Jesus tells us to pray in our inner room, in secret (Matthew 6:6). Our Church gives us a treasury of prayer: the Psalms, the Wudase Mariam for each day, and the short prayer, &quot;Lord Jesus Christ, Son of God, have mercy on me.&quot; Every serious Christian goes through dry times in prayer; faithfulness means continuing anyway.</p><ul><li>What do you do when prayer feels empty?</li><li>Could you pray the Wudase Mariam or a Psalm each day?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Pray morning and night with your family.</div><div class='am'>ጠዋትና ማታ ከቤተሰብህ ጋር ጸልይ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 13</span></div>
 <h2>Giving to the Poor</h2><div class='ltitle-am am'>ምጽዋት – ለተቸገሩ መስጠት</div>
 <div class='verse'>“Inasmuch as you did it to one of the least of these My brethren, you did it to Me.”<span class='ref'>Matthew 25:40</span></div>
@@ -253,7 +266,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;God loves a cheerful giver&quot; (2 Corinthians 9:7). As youth begin to earn money, giving the first part to God, not the leftovers, trains the heart. Time and skills can be given too: tutoring, volunteering, helping the elderly.</p><ul><li>How much of your money or time goes to God and others?</li><li>What is one need you could support regularly?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Set aside some money or a toy to give to someone in need.</div><div class='am'>ለተቸገረ ሰው የሚሰጥ ገንዘብ ወይም ዕቃ አዘጋጅ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 14</span></div>
 <h2>Confession</h2><div class='ltitle-am am'>ንስሐና የንስሐ አባት</div>
 <div class='verse'>“If we confess our sins, He is faithful and just to forgive us our sins.”<span class='ref'>1 John 1:9</span></div>
@@ -264,7 +277,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Confess your trespasses to one another, and pray for one another, that you may be healed&quot; (James 5:16). A Father of Confession is not only for Lent. He can guide us through big decisions: studies, career, friendships and marriage.</p><ul><li>What keeps young people away from confession?</li><li>How could a spiritual father help you with a decision you face?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Talk with your parents about meeting your Father of Confession.</div><div class='am'>ከንስሐ አባትህ ጋር ለመገናኘት ከወላጆችህ ጋር ተነጋገር።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 15</span></div>
 <h2>Forgiveness</h2><div class='ltitle-am am'>ይቅር ማለት</div>
 <div class='verse'>“If you forgive men their trespasses, your heavenly Father will also forgive you.”<span class='ref'>Matthew 6:14</span></div>
@@ -275,7 +288,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Peter asked if forgiving seven times was enough; Jesus said seventy times seven, then told of the servant who was forgiven much but would not forgive little (Matthew 18:21–35). Forgiving does not mean pretending a wrong didn&#x27;t happen or staying in danger. It means letting go of revenge and handing judgment to God.</p><ul><li>Is forgiving someone the same as trusting them again?</li><li>Why does unforgiveness hurt the one who holds it most?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Forgive someone who hurt you, and say sorry to someone you hurt.</div><div class='am'>የበደለህን ይቅር በል፤ የበደልከውንም ይቅርታ ጠይቅ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 16</span></div>
 <h2>Humility</h2><div class='ltitle-am am'>ትሕትና</div>
 <div class='verse'>“God resists the proud, but gives grace to the humble.”<span class='ref'>James 4:6</span></div>
@@ -286,7 +299,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Christ &quot;humbled Himself and became obedient to the point of death&quot; (Philippians 2:5–8). Humility is not thinking badly of yourself; it is thinking of yourself less, and seeing yourself truthfully before God.</p><ul><li>How is humility different from low self-esteem?</li><li>How do you react when someone corrects you?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Help at home without being asked, and don&#x27;t tell anyone.</div><div class='am'>ሳትጠየቅና ለማንም ሳትናገር በቤት ውስጥ አንድ ሥራ አግዝ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 17</span></div>
 <h2>Preparing for Holy Communion</h2><div class='ltitle-am am'>ለቅዱስ ቁርባን መዘጋጀት</div>
 <div class='verse'>“I am the living bread which came down from heaven.”<span class='ref'>John 6:51</span></div>
@@ -297,7 +310,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Whoever eats My flesh and drinks My blood has eternal life&quot; (John 6:54). Saint Paul warns us to examine ourselves and receive worthily (1 Corinthians 11:27–29). Communion is not a reward for the perfect; it is medicine and life for those who repent.</p><ul><li>Why do many young people stop receiving Communion as they get older?</li><li>What would help you receive more regularly?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Prepare with your family to receive Holy Communion.</div><div class='am'>ቅዱስ ቁርባን ለመቀበል ከቤተሰብህ ጋር ተዘጋጅ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 2 · Lent</span><span>Week 18</span></div>
 <h2>Holy Week and Fasika</h2><div class='ltitle-am am'>ሕማማትና ትንሣኤ</div>
 <div class='verse'>“He is not here; for He is risen, as He said.”<span class='ref'>Matthew 28:6</span></div>
@@ -308,9 +321,9 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;If Christ is not risen, your faith is futile&quot; (1 Corinthians 15:17). The Resurrection is the foundation of everything we believe. Through baptism we share in it, so that &quot;we also should walk in newness of life&quot; (Romans 6:4).</p><ul><li>How does the Resurrection change how you face death, fear or failure?</li><li>What does &quot;new life&quot; look like for you after Fasika?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Greet your family with &quot;Christ is risen!&quot;</div><div class='am'>ቤተሰብህን &quot;ክርስቶስ ተንሥአ እሙታን&quot; ብለህ ሰላም በል።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg divider'><div class='k'>Unit 3</div><h2>The Beatitudes</h2>
+</section></div><div class='pi'><section class='pg divider'><div class='k'>Unit 3</div><h2>The Beatitudes</h2>
 <div class='s'>Christ&#x27;s Way to Happiness</div><div class='am'>ብፁዓን – የክርስቶስ ትምህርት</div>
-<div class='season'>9 Sundays · after Fasika · Matthew 5:3–12</div><div class='intro'>The Beatitudes are Jesus&#x27; picture of a truly happy, blessed life. Teach one each week and add it to a wall chart until the children can recite all eight.</div></section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+<div class='season'>9 Sundays · after Fasika · Matthew 5:3–12</div><div class='intro'>The Beatitudes are Jesus&#x27; picture of a truly happy, blessed life. Teach one each week and add it to a wall chart until the children can recite all eight.</div></section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 19</span></div>
 <h2>Poor in Spirit</h2><div class='ltitle-am am'>በመንፈስ ድሆች የሆኑ ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are the poor in spirit, for theirs is the kingdom of heaven.”<span class='ref'>Matthew 5:3</span></div>
@@ -321,7 +334,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>The Lord told Saint Paul, &quot;My strength is made perfect in weakness&quot; (2 Corinthians 12:9). Our culture praises being self-made and independent. The Kingdom belongs to those who know they cannot save themselves.</p><ul><li>Where do you rely on yourself instead of God?</li><li>Why is it hard for us to admit we need help?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Start each day saying, &quot;Lord, I need You.&quot;</div><div class='am'>ቀንህን &quot;ጌታ ሆይ፣ አንተን እፈልጋለሁ&quot; ብለህ ጀምር።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 20</span></div>
 <h2>Those Who Mourn</h2><div class='ltitle-am am'>የሚያዝኑ ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are those who mourn, for they shall be comforted.”<span class='ref'>Matthew 5:4</span></div>
@@ -332,7 +345,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Godly sorrow produces repentance leading to salvation, but the sorrow of the world produces death&quot; (2 Corinthians 7:10). Godly sorrow leads us back to God with hope. Despair turns us inward. Sadness and anxiety are real, and no one should carry them alone.</p><ul><li>What is the difference between godly sorrow and despair?</li><li>Who can you turn to when you are struggling?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Comfort someone who is sad this week.</div><div class='am'>በዚህ ሳምንት ያዘነን ሰው አጽናና።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 21</span></div>
 <h2>The Meek</h2><div class='ltitle-am am'>የዋሆች ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are the meek, for they shall inherit the earth.”<span class='ref'>Matthew 5:5</span></div>
@@ -343,7 +356,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Jesus says of Himself, &quot;I am gentle and lowly in heart&quot; (Matthew 11:29). Meekness is strength under control. It is tested most in arguments: at home, at school and online.</p><ul><li>How can you disagree, even online, without losing gentleness?</li><li>Does our culture respect meekness? Why or why not?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Let someone else go first without complaining.</div><div class='am'>ሳታጉረመርም ሌላውን አስቀድም።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 22</span></div>
 <h2>Hunger and Thirst for Righteousness</h2><div class='ltitle-am am'>ጽድቅን የሚራቡና የሚጠሙ ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are those who hunger and thirst for righteousness, for they shall be filled.”<span class='ref'>Matthew 5:6</span></div>
@@ -354,7 +367,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Seek first the kingdom of God and His righteousness&quot; (Matthew 6:33). Many of us feel no hunger for God because we are full of other things. A simple daily rule of prayer and reading builds real appetite.</p><ul><li>What fills you up so that you don&#x27;t feel hungry for God?</li><li>What is one spiritual habit you could start this month?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Read one short Bible passage each day.</div><div class='am'>በየቀኑ ከመጽሐፍ ቅዱስ አጭር ክፍል አንብብ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 23</span></div>
 <h2>The Merciful</h2><div class='ltitle-am am'>የሚምሩ ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are the merciful, for they shall obtain mercy.”<span class='ref'>Matthew 5:7</span></div>
@@ -365,7 +378,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Mercy triumphs over judgment&quot; (James 2:13). In the parable of the sheep and the goats, we are judged by how we treated the hungry, the stranger, the sick and the prisoner (Matthew 25:31–46).</p><ul><li>Who are the &quot;Samaritans&quot; people around us look down on?</li><li>How can you show mercy at school, university or work?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Include someone who is left out at school.</div><div class='am'>በትምህርት ቤት ብቻውን የቀረን ልጅ ከአንተ ጋር አቅርብ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 24</span></div>
 <h2>The Pure in Heart</h2><div class='ltitle-am am'>ልበ ንጹሓን ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are the pure in heart, for they shall see God.”<span class='ref'>Matthew 5:8</span></div>
@@ -376,7 +389,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>David prayed, &quot;Create in me a clean heart, O God&quot; (Psalm 51:10). Purity of heart is about motives: doing good for God, not for likes, praise or reputation.</p><ul><li>Do you ever do good things mainly to be seen?</li><li>What clouds your heart from seeing God?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Before bed, ask yourself, &quot;Did I love God and others today?&quot;</div><div class='am'>ከመተኛትህ በፊት &quot;ዛሬ እግዚአብሔርንና ሰዎችን ወደድኩን?&quot; ብለህ ራስህን ጠይቅ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 25</span></div>
 <h2>The Peacemakers</h2><div class='ltitle-am am'>የሚያስታርቁ ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are the peacemakers, for they shall be called sons of God.”<span class='ref'>Matthew 5:9</span></div>
@@ -387,7 +400,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;If it is possible, as much as depends on you, live peaceably with all men&quot; (Romans 12:18). Families and communities can be divided. Young people, who often carry less history in these conflicts, can be real bridges.</p><ul><li>How can young people bring peace when adults are divided?</li><li>What does it cost to be a peacemaker?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Help two friends or siblings make peace.</div><div class='am'>የተጣሉ ጓደኞችን ወይም ወንድሞችን አስታርቅ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 26</span></div>
 <h2>Persecuted for Righteousness</h2><div class='ltitle-am am'>ስለ ጽድቅ የሚሰደዱ ብፁዓን ናቸው</div>
 <div class='verse'>“Blessed are those who are persecuted for righteousness&#x27; sake, for theirs is the kingdom of heaven.”<span class='ref'>Matthew 5:10–12</span></div>
@@ -398,7 +411,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;All who desire to live godly in Christ Jesus will suffer persecution&quot; (2 Timothy 3:12). For many youth, persecution means mockery or challenges to their faith at school and university. Saint Peter tells us to always be ready to give an answer for our hope, &quot;with meekness and fear&quot; (1 Peter 3:15).</p><ul><li>How do you respond when classmates or professors challenge your faith?</li><li>How can you prepare to give an answer with gentleness?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Make the sign of the cross before eating, even at school.</div><div class='am'>በትምህርት ቤትም ቢሆን ከመብላትህ በፊት አማትብ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 3 · The Beatitudes</span><span>Week 27</span></div>
 <h2>Beatitudes Review</h2><div class='ltitle-am am'>ብፁዓን – ክለሳ</div>
 <div class='verse'>“Rejoice and be exceedingly glad, for great is your reward in heaven.”<span class='ref'>Matthew 5:12</span></div>
@@ -409,9 +422,9 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>The Beatitudes turn the world&#x27;s values upside down: the world blesses the rich, the strong and the popular; Christ blesses the poor in spirit, the meek and the persecuted. They are a portrait of Christ Himself.</p><ul><li>Which Beatitude does our culture reject most?</li><li>Which one is God calling you to grow in this year?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Choose one Beatitude to live this week.</div><div class='am'>በዚህ ሳምንት የምትኖረውን አንድ ብፅዕና ምረጥ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg divider'><div class='k'>Unit 4</div><h2>Faith in Daily Life</h2>
+</section></div><div class='pi'><section class='pg divider'><div class='k'>Unit 4</div><h2>Faith in Daily Life</h2>
 <div class='s'>Living It Out</div><div class='am'>ሃይማኖት በዕለት ኑሮ</div>
-<div class='season'>8 Sundays · summer to fall</div><div class='intro'>This unit takes the faith out of the church building and into school, friendships, screens and home.</div></section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+<div class='season'>8 Sundays · summer to fall</div><div class='intro'>This unit takes the faith out of the church building and into school, friendships, screens and home.</div></section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 28</span></div>
 <h2>Kindness at School</h2><div class='ltitle-am am'>በትምህርት ቤት ደግ መሆን</div>
 <div class='verse'>“Be kind to one another, tenderhearted, forgiving one another.”<span class='ref'>Ephesians 4:32</span></div>
@@ -422,7 +435,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Let your speech always be with grace, seasoned with salt&quot; (Colossians 4:6). Older youth set the tone for younger ones. Kindness also means welcoming newcomers at church, at university and at work.</p><ul><li>How can the older youth welcome new families or visitors at our church?</li><li>What does Christian kindness look like in a workplace?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Say something kind to three classmates.</div><div class='am'>ለሦስት የክፍል ጓደኞችህ መልካም ቃል ተናገር።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 29</span></div>
 <h2>Choosing Good Friends</h2><div class='ltitle-am am'>መልካም ጓደኛ መምረጥ</div>
 <div class='verse'>“Evil company corrupts good habits.”<span class='ref'>1 Corinthians 15:33</span></div>
@@ -433,7 +446,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;He who walks with wise men will be wise&quot; (Proverbs 13:20). Friendship choices grow into life choices, including whom we marry. Scripture warns against being bound together with those who do not share our faith (2 Corinthians 6:14).</p><ul><li>Do your closest friends strengthen your faith or weaken it?</li><li>What matters most when thinking about a future spouse?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Thank a friend who helps you do what is right.</div><div class='am'>መልካም እንድትሠራ የሚረዳህን ጓደኛ አመስግን።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 30</span></div>
 <h2>Phones, Games and What We Watch</h2><div class='ltitle-am am'>ስልክ፣ ጨዋታና የምናየው</div>
 <div class='verse'>“Whatever things are true… pure… lovely… meditate on these things.”<span class='ref'>Philippians 4:8</span></div>
@@ -444,7 +457,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;All things are lawful for me, but I will not be brought under the power of any&quot; (1 Corinthians 6:12). Many apps are designed to be hard to put down. Freedom in Christ includes freedom from compulsions.</p><ul><li>Are you in control of your phone, or is it in control of you?</li><li>What limits could you set, and who could keep you accountable?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Spend one screen-free evening with your family.</div><div class='am'>ከቤተሰብህ ጋር ያለ ስልክና ቴሌቪዥን አንድ ምሽት አሳልፍ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 31</span></div>
 <h2>Serving at Home</h2><div class='ltitle-am am'>በቤት ውስጥ ማገልገል</div>
 <div class='verse'>“Through love serve one another.”<span class='ref'>Galatians 5:13</span></div>
@@ -455,7 +468,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;The Son of Man did not come to be served, but to serve&quot; (Mark 10:45). Older youth can serve their parents, younger siblings and the parish: as deacons, Sunday school helpers, choir members or volunteers.</p><ul><li>How can you serve your family as you grow into adulthood?</li><li>Where could you serve in our church this year?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Pick one chore and do it every day this week.</div><div class='am'>በዚህ ሳምንት በየቀኑ የምትሠራውን አንድ የቤት ሥራ ምረጥ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 32</span></div>
 <h2>Respecting Priests and Elders</h2><div class='ltitle-am am'>ካህናትንና አረጋውያንን ማክበር</div>
 <div class='verse'>“You shall rise before the gray headed and honor the presence of an old man.”<span class='ref'>Leviticus 19:32</span></div>
@@ -466,7 +479,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Remember those who rule over you, who have spoken the word of God to you; whose faith follow&quot; (Hebrews 13:7). Young people who grow up outside Ethiopia stand between generations. They can learn from the elders and help pass the faith, the Ge&#x27;ez tradition and the language to the children after them.</p><ul><li>What can our generation learn from the elders, and what can we offer them?</li><li>How can you help keep our tradition alive here?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Greet the priest and kiss the cross, and greet an elder at church.</div><div class='am'>ካህኑን እጅ ነስተህ መስቀል ተሳለም፤ በቤተ ክርስቲያን ያሉ አረጋውያንን ሰላም በል።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 33</span></div>
 <h2>Being a Light Among Others</h2><div class='ltitle-am am'>ብርሃን መሆን</div>
 <div class='verse'>“Let your light so shine before men, that they may see your good works and glorify your Father in heaven.”<span class='ref'>Matthew 5:16</span></div>
@@ -477,7 +490,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Always be ready to give a defense to everyone who asks you a reason for the hope that is in you&quot; (1 Peter 3:15). Living as an Ethiopian Orthodox Christian far from Ethiopia means explaining fasting, feasts and traditions to friends, and holding on to faith when you leave home for college.</p><ul><li>What part of our faith is hardest to explain to friends?</li><li>What will help you keep your faith when you leave home?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Tell a friend one thing about your church.</div><div class='am'>ስለ ቤተ ክርስቲያንህ ለአንድ ጓደኛህ አንድ ነገር ንገረው።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 34</span></div>
 <h2>Using Our Talents for God</h2><div class='ltitle-am am'>ተሰጥኦአችንን ለእግዚአብሔር</div>
 <div class='verse'>“As each one has received a gift, minister it to one another.”<span class='ref'>1 Peter 4:10</span></div>
@@ -488,7 +501,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>&quot;Whatever you do, do it heartily, as to the Lord and not to men&quot; (Colossians 3:23). Studies and career are part of our calling. Every honest profession can be offered to God as service.</p><ul><li>How could your future career serve God and others?</li><li>What gift could you offer the church right now?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Use one of your talents to serve the church this week.</div><div class='am'>በዚህ ሳምንት አንዱን ተሰጥኦህን ለቤተ ክርስቲያን አገልግሎት ተጠቀምበት።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg lesson'>
+</section></div><div class='pi'><section class='pg lesson'>
 <div class='lhead'><span>Unit 4 · Faith in Daily Life</span><span>Week 35</span></div>
 <h2>Gratitude and Year-End Celebration</h2><div class='ltitle-am am'>ምስጋና</div>
 <div class='verse'>“In everything give thanks; for this is the will of God in Christ Jesus for you.”<span class='ref'>1 Thessalonians 5:18</span></div>
@@ -499,7 +512,7 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <div class='deep'><div class='lab'>Going Deeper · Ages 13–23</div><p>Job, after losing everything, said, &quot;The Lord gave, and the Lord has taken away; blessed be the name of the Lord&quot; (Job 1:21). Thankfulness in hard times is the deepest kind. Older youth can now pass on what they learned to the younger ones.</p><ul><li>How has God been faithful to you this year?</li><li>How could you help teach or mentor the younger children next year?</li></ul></div>
 <div class='ch'><div class='lab'>This Week's Challenge · የሳምንቱ ተግባር</div>
 <div class='en'>Write a thank-you note to God, your parents or a teacher.</div><div class='am'>ለእግዚአብሔር፣ ለወላጆችህ ወይም ለመምህርህ የምስጋና ደብዳቤ ጻፍ።</div></div>
-</section></div></div><div class='leaf'><div class='pi'><section class='pg'><h2 class='sec'>Teacher Tips</h2><ul>
+</section></div><div class='pi'><section class='pg'><h2 class='sec'>Teacher Tips</h2><ul>
 <li><b>Keep it short and active.</b> Young children listen for about one minute per year of age, so keep the shared part moving. Give the older group time to talk.</li>
 <li><b>Tell stories, don't lecture.</b> Let two or three volunteers act out the Bible story.</li>
 <li><b>Celebrate the challenge.</b> Give the younger ones a sticker on the wall chart for each challenge done; let the older ones share stories of how it went.</li>
@@ -510,71 +523,127 @@ blockquote{margin:6pt 0 12pt;padding:10pt 14pt;background:var(--soft);border-lef
 <p>At Week 35, give everyone a certificate, and thank the young adults who served as leaders. Give special recognition for full attendance, the most challenges completed and reciting the Beatitudes.</p>
 <h2 class='sec' style='margin-top:18pt'>Letter to Parents</h2>
 <blockquote>Dear parents, this year our children and youth will learn “Living as an Orthodox Christian” every Sunday after Kidase. Each week they bring home one challenge, such as praying the Our Father each morning or forgiving someone. Please ask them about it and do it together as a family. You are your child's first teacher.</blockquote>
-<blockquote class='am'>ውድ ወላጆች፣ በዚህ ዓመት ልጆቻችን ከቅዳሴ በኋላ በየሳምንቱ “እንደ ኦርቶዶክስ ክርስቲያን መኖር”ን ይማራሉ። በየሳምንቱ አንድ ተግባር ይዘው ወደ ቤት ይመጣሉ። እባክዎ ልጅዎን ጠይቁና ከቤተሰብ ጋር አብራችሁ አድርጉት። እናንተ የልጃችሁ የመጀመሪያ መምህራን ናችሁ።</blockquote></section></div></div><div class='leaf'><div class='pi'><section class='pg'><h2 class='sec'>Closing Prayer</h2>
+<blockquote class='am'>ውድ ወላጆች፣ በዚህ ዓመት ልጆቻችን ከቅዳሴ በኋላ በየሳምንቱ “እንደ ኦርቶዶክስ ክርስቲያን መኖር”ን ይማራሉ። በየሳምንቱ አንድ ተግባር ይዘው ወደ ቤት ይመጣሉ። እባክዎ ልጅዎን ጠይቁና ከቤተሰብ ጋር አብራችሁ አድርጉት። እናንተ የልጃችሁ የመጀመሪያ መምህራን ናችሁ።</blockquote></section></div><div class='pi'><section class='pg'><h2 class='sec'>Closing Prayer</h2>
 <p class='prayer'>Our Father, who art in heaven, hallowed be Thy name.<br>Thy kingdom come, Thy will be done, on earth as it is in heaven.<br>Give us this day our daily bread,<br>and forgive us our trespasses, as we forgive those who trespass against us.<br>And lead us not into temptation, but deliver us from evil.<br>For Thine is the kingdom, and the power, and the glory, forever. Amen.</p>
 <div style='text-align:center;color:var(--gold);margin:18pt 0'>☩</div>
-<p class='prayer am'>በሰማያት የምትኖር አባታችን ሆይ፤ ስምህ ይቀደስ፤ መንግሥትህ ትምጣ፤<br>ፈቃድህ በሰማይ እንደ ሆነች እንዲሁ በምድር ትሁን።<br>የዕለት እንጀራችንን ስጠን ዛሬ።<br>በደላችንን ይቅር በለን፤ እኛም የበደሉንን ይቅር እንደምንል።<br>አቤቱ ወደ ፈተና አታግባን፤ ከክፉ ሁሉ አድነን እንጂ።<br>መንግሥት፣ ኃይል፣ ክብር፣ ምስጋና ለዘለዓለሙ ያንተ ነውና። አሜን።</p></section></div></div></div></div>
-<div id="hint">Swipe, tap a page corner or use the arrows to turn pages.</div>
-<div id="bar">
-<button id="prev" aria-label="Previous page">‹ Back</button>
-<span id="count">1 / 44</span>
-<button id="next" aria-label="Next page">Next ›</button>
-<select id="jump" aria-label="Jump to"></select>
-</div>
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<p class='prayer am'>በሰማያት የምትኖር አባታችን ሆይ፤ ስምህ ይቀደስ፤ መንግሥትህ ትምጣ፤<br>ፈቃድህ በሰማይ እንደ ሆነች እንዲሁ በምድር ትሁን።<br>የዕለት እንጀራችንን ስጠን ዛሬ።<br>በደላችንን ይቅር በለን፤ እኛም የበደሉንን ይቅር እንደምንል።<br>አቤቱ ወደ ፈተና አታግባን፤ ከክፉ ሁሉ አድነን እንጂ።<br>መንግሥት፣ ኃይል፣ ክብር፣ ምስጋና ለዘለዓለሙ ያንተ ነውና። አሜን።</p></section></div></div>
 <script>
 {
-const leaves=[...document.querySelectorAll('.leaf')];
-const total=leaves.length;
-const stage=document.getElementById('stage');
-const W=816,H=1056;
-function fit(){
-  const sw=stage.clientWidth-20, sh=stage.clientHeight-20;
-  const two=sw>sh*1.25;
-  const w=Math.max(260,Math.min(W,two?sw/2:sw,sh*W/H));
-  return {w:Math.floor(w),h:Math.floor(w*H/W)};
+const src=[...document.getElementById('src').children];
+const N=src.length, W=816, H=1056;
+const book=document.getElementById('book'), stage=document.getElementById('stage');
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let two=false, cur=0, busy=false; // cur: single = page index; spread = right-page index (even, 0..N)
+
+function page(i){
+  const d=document.createElement('div');
+  if(i<0||i>=N){d.className='blank';return d;}
+  d.appendChild(src[i].cloneNode(true));d.dataset.i=i;return d;
 }
-function scalePages(){
-  for(const l of leaves){const pi=l.firstElementChild;const s=l.clientWidth/W;if(s>0)pi.style.transform='scale('+s+')';}
+function fill(el,i){el.replaceChildren(page(i));el.classList.toggle('empty',i<0||i>=N);}
+
+function layout(){
+  const sw=stage.clientWidth-16, sh=stage.clientHeight-16;
+  const t=sw>700 && sw>sh*1.2;
+  let pw=Math.min(W, t?sw/2:sw, sh*W/H); pw=Math.max(200,Math.floor(pw));
+  root.style.setProperty('--pw',pw+'px');
+  root.style.setProperty('--ph',Math.floor(pw*H/W)+'px');
+  root.style.setProperty('--s',pw/W);
+  if(t!==two){const p=firstVisible();two=t;cur=two?(p%2?p+1:p):p;}
+  draw();
 }
-const sz=fit();
-const pf=new St.PageFlip(document.getElementById('book'),{
-  width:sz.w,height:sz.h,size:'fixed',showCover:true,usePortrait:true,
-  maxShadowOpacity:0.45,mobileScrollSupport:false,flippingTime:700,
-  disableFlipByClick:false
-});
-pf.loadFromHTML(leaves);
-requestAnimationFrame(scalePages);
-const count=document.getElementById('count');
-const jump=document.getElementById('jump');
-const opts=[['Cover',0],['How to use',1],['Contents',2]];
-leaves.forEach((l,i)=>{
-  const d=l.querySelector('.divider .k'); if(d) opts.push([d.textContent.trim()+': '+l.querySelector('.divider h2').textContent,i]);
-  const h=l.querySelector('.lhead span:last-child'); if(h) opts.push(['   '+h.textContent+' · '+l.querySelector('h2').textContent,i]);
-  const s=l.querySelector('h2.sec'); if(s&&i>2) opts.push([s.textContent,i]);
-});
-jump.innerHTML='<option value="">Go to…</option>'+opts.map(([t,i])=>'<option value="'+i+'">'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</option>').join('');
-function go(i){pf.flip(i);}
-jump.addEventListener('change',()=>{if(jump.value!=='')go(+jump.value);jump.value='';});
-function upd(){const i=pf.getCurrentPageIndex();count.textContent=(i+1)+' / '+total;try{localStorage.setItem('ocbook-page',i)}catch(e){}}
-pf.on('flip',upd);
-pf.on('changeOrientation',()=>requestAnimationFrame(scalePages));
-document.getElementById('prev').addEventListener('click',()=>pf.flipPrev());
-document.getElementById('next').addEventListener('click',()=>pf.flipNext());
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')pf.flipNext();else if(e.key==='ArrowLeft')pf.flipPrev();});
-// contents: tap a week to jump
+function firstVisible(){return two?(cur>0?cur-1:0):cur;}
+let L,R,S;
+function draw(){
+  book.className=two?'two':'one';
+  book.replaceChildren();
+  if(two){
+    L=document.createElement('div');L.className='slot L';R=document.createElement('div');R.className='slot R';
+    fill(L,cur-1);fill(R,cur<N?cur:-1);book.append(L,R);
+  }else{
+    S=document.createElement('div');S.className='slot S';fill(S,cur);book.append(S);
+  }
+  ui();
+}
+function maxCur(){return two?(N%2?N+1:N):N-1;}
+function ui(){
+  const pv=document.getElementById('prev'),nx=document.getElementById('next');
+  pv.disabled=cur<=0; nx.disabled=cur>=maxCur();
+  let t;
+  if(two){const a=cur-1,b=cur;const v=[a,b].filter(x=>x>=0&&x<N).map(x=>x+1);t=v.length>1?v[0]+'–'+v[1]:v[0];}
+  else t=cur+1;
+  document.getElementById('count').textContent='Page '+t+' of '+N;
+}
+function anim(el,from,to,done){
+  if(reduce){done();return;}
+  let ok=false;const fin=()=>{if(ok)return;ok=true;done();};
+  el.style.transform='rotateY('+to+'deg)';
+  const a=el.animate([{transform:'rotateY('+from+'deg)'},{transform:'rotateY('+to+'deg)'}],{duration:650,easing:'cubic-bezier(.4,.1,.25,1)'});
+  a.onfinish=fin;setTimeout(fin,800);
+}
+function leaf(front,back,left,origin){
+  const lf=document.createElement('div');lf.className='leaf';lf.style.left=left;lf.style.transformOrigin=origin;
+  const f=document.createElement('div');f.className='face front';f.appendChild(page(front));
+  const b=document.createElement('div');b.className='face back';b.appendChild(page(back));
+  if(front<0||front>=N)f.style.background='transparent';
+  if(back<0||back>=N)b.style.background='#fffdf8';
+  lf.append(f,b);book.appendChild(lf);return lf;
+}
+function next(){
+  if(busy||cur>=maxCur())return;busy=true;
+  if(two){
+    const r=cur;fill(R,r+2<N?r+2:-1);
+    const lf=leaf(r,r+1,'var(--pw)','0 50%');
+    anim(lf,0,-180,()=>{cur=r+2;fill(L,cur-1);lf.remove();busy=false;ui();});
+  }else{
+    const i=cur;fill(S,i+1);
+    const lf=leaf(i,-1,'0','0 50%');
+    anim(lf,0,-180,()=>{cur=i+1;lf.remove();busy=false;ui();});
+  }
+}
+function prev(){
+  if(busy||cur<=0)return;busy=true;
+  if(two){
+    const r=cur;fill(L,r-3);
+    const lf=leaf(r-1,r-2,'0','100% 50%');
+    anim(lf,0,180,()=>{cur=r-2;fill(R,cur);lf.remove();busy=false;ui();});
+  }else{
+    const i=cur;
+    const lf=leaf(i-1,-1,'0','0 50%');
+    anim(lf,-180,0,()=>{cur=i-1;fill(S,cur);lf.remove();busy=false;ui();});
+  }
+}
+function go(i){if(busy)return;cur=two?(i%2?i+1:i):i;draw();}
+
+document.getElementById('prev').addEventListener('click',prev);
+document.getElementById('next').addEventListener('click',next);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')next();else if(e.key==='ArrowLeft'||e.key==='PageUp')prev();});
+// swipe only (taps never turn pages)
+let sx=null,sy=0;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;});
+stage.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?next():prev();}});
+// contents: tap a week
 const weekPage={};
-leaves.forEach((l,i)=>{const h=l.querySelector('.lhead span:last-child');if(h)weekPage[h.textContent.trim()]=i;});
-document.querySelectorAll('.toc .w').forEach(w=>{
-  const t=weekPage[w.textContent.trim()];if(t==null)return;
-  const f=e=>{e.stopPropagation();go(t);};
-  w.addEventListener('click',f);w.nextElementSibling.addEventListener('click',f);
+src.forEach((p,i)=>{const h=p.querySelector('.lhead span:last-child');if(h)weekPage[h.textContent.trim()]=i;});
+book.addEventListener('click',e=>{
+  const w=e.target.closest('.toc .w')||e.target.closest('.toc div')?.previousElementSibling;
+  if(!w||!w.classList?.contains('w'))return;const t=weekPage[w.textContent.trim()];if(t!=null)go(t);
 });
-let rt;
-addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const s=fit();pf.update?.();try{pf.getSettings().width=s.w;pf.getSettings().height=s.h;pf.update();}catch(e){}scalePages();},200);});
-let start=0;try{start=+localStorage.getItem('ocbook-page')||0}catch(e){}
-if(start>0&&start<total)pf.turnToPage(start);
-upd();
+// go-to menu
+const jump=document.getElementById('jump');const opts=[['Cover',0],['How to use',1],['Contents',2]];
+src.forEach((p,i)=>{
+  const d=p.querySelector('.divider .k');if(d)opts.push([d.textContent.trim()+': '+p.querySelector('.divider h2').textContent,i]);
+  const h=p.querySelector('.lhead span:last-child');if(h)opts.push(['\u00a0\u00a0'+h.textContent+' · '+p.querySelector('h2').textContent,i]);
+  const s=p.querySelector('h2.sec');if(s&&i>2)opts.push([s.textContent,i]);
+});
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+jump.innerHTML='<option value="">Go to…</option>'+opts.map(([t,i])=>'<option value="'+i+'">'+esc(t)+'</option>').join('');
+jump.addEventListener('change',()=>{if(jump.value!=='')go(+jump.value);jump.value='';jump.blur();});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!busy)layout();},120);});
+layout();
+window.__fb={next,prev,go};
 }
 </script>
 </body></html>
